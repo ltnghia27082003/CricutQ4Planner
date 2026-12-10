@@ -129,10 +129,13 @@ button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radi
 .tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:24px}
 .tabs button{border:0;border-radius:10px 10px 0 0;background:transparent;font-size:16px;padding:0 18px;margin-bottom:-2px;border-bottom:3px solid transparent}
 .tabs button[aria-selected=true]{border-bottom-color:var(--berry);color:var(--berry)}
-.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-bottom:20px}
-.risk{border-radius:14px;padding:14px 18px;color:#fff;text-align:center;min-width:150px}
-.risk small{display:block;font-size:13px;opacity:.9}.risk b{font:700 28px Outfit,sans-serif}
-.verdict p{margin:0;font-size:17px;max-width:75ch}
+.verdict{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin:18px 0 26px;padding:30px 26px 24px;border-radius:20px;border:4px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,repeating-linear-gradient(135deg,var(--berry) 0 18px,#fff 18px 24px,var(--green) 24px 42px,#fff 42px 48px) border-box;box-shadow:0 10px 28px color-mix(in srgb,var(--berry) 22%,transparent)}
+.vtag{position:absolute;top:-16px;left:22px;background:var(--berry);color:#fff;font:600 14px Outfit,sans-serif;padding:6px 14px 6px 12px;border-radius:999px;display:flex;gap:8px;align-items:center;box-shadow:0 3px 0 #8e1a2d}
+.vtag svg{width:18px;height:18px}
+.vbow{position:absolute;top:-22px;right:22px;width:64px;height:40px}
+.risk{border-radius:14px;padding:16px 18px;color:#fff;text-align:center;min-width:170px}
+.risk small{display:block;font-size:13px;opacity:.9}.risk b{font:700 28px/1.1 Outfit,sans-serif}
+.verdict p{margin:0;font:500 clamp(17px,1.7vw,20px)/1.5 Inter,sans-serif;max-width:78ch;text-wrap:pretty}
 .kgroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .kg{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;border-top:5px solid var(--green)}
 .kg:nth-child(2){border-top-color:var(--berry)}.kg:nth-child(3){border-top-color:var(--gold)}
@@ -193,7 +196,10 @@ tr.best td{background:color-mix(in srgb,var(--green) 12%,transparent)}tr.cur td:
   <div id="errs" class="warn" role="alert"></div>
 
   <div id="p_overview" role="tabpanel" aria-labelledby="t_overview">
-    <div class="verdict"><div class="risk" id="riskBox"><small>Feasibility risk</small><b id="riskLvl">–</b></div><p id="verdictTxt"></p></div>
+    <div class="verdict" role="region" aria-label="Key takeaway">
+      <span class="vtag"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,1 12.4,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.6,7" fill="#d9a521"/></svg>Key takeaway for Cricut</span>
+      <svg class="vbow" viewBox="0 0 64 40" aria-hidden="true"><path d="M32 20C22 4 6 4 8 16s18 8 24 4z" fill="#b5223a"/><path d="M32 20c10-16 26-16 24-4s-18 8-24 4z" fill="#b5223a"/><path d="M32 20l-10 18 6-2 4 4zM32 20l10 18-6-2-4 4z" fill="#8e1a2d"/><circle cx="32" cy="20" r="6" fill="#d9a521"/></svg>
+      <div class="risk" id="riskBox"><small>Feasibility risk</small><b id="riskLvl">–</b></div><p id="verdictTxt"></p></div>
     <div class="kgroups" id="kpis"></div>
 
     <div class="blk"><h3>Why this risk level</h3><p class="hint" style="margin:-4px 0 12px;max-width:85ch">Critical if any deal-breaker fails: budget above 55% of US Q4 advertising, a buyer gap above 15% of target or scale beyond Michaels' store count (or 3× plan), CLV/CAC below 1.0×, growth beyond Cricut's record. High if any other test is red. Otherwise the ambers add up: 3 or more is Moderate.</p><ul class="checks" id="checks"></ul></div>
@@ -216,7 +222,7 @@ tr.best td{background:color-mix(in srgb,var(--green) 12%,transparent)}tr.cur td:
 
     <div class="blk">
       <h3>Which growth target fits best?</h3>
-      <p class="hint" style="max-width:80ch">Option 1 scenarios keep community, demos and workshops at or below their planned capacity and run only as many special events as needed (up to the plan), so a target above capacity shows as a gap. Option 2 scenarios scale your mix to each target. Edit the four growth rates to compare.</p>
+      <p class="hint" style="max-width:80ch">Option 1 scenarios rerun the cost-optimal allocation for each target, so a target above planned capacity shows as a gap. Option 2 scenarios scale your mix to each target. Edit the four growth rates to compare.</p>
       <div class="scen" id="scenIn"></div>
       <div class="scroll"><table class="cards"><thead><tr><th>Growth B</th><th>Band</th><th class="num">New users</th><th class="num">Bottom-up cost</th><th class="num">vs A</th><th class="num">Share of Q4 ads</th><th>CLV / CAC</th><th class="num">Payback</th><th>Capacity</th><th>Verdict</th></tr></thead><tbody id="scenT"></tbody></table></div>
       <div class="reco" id="reco"></div>
@@ -259,6 +265,7 @@ const SPEC=[
 ["realize","Buyer-to-net-active realization","%",1,"p","Simplifying proxy; adjust for returns, activation, churn attribution."],
 ["bau","Net active change without campaign","users",0,"n","Negative = net churn; positive = organic net growth."],
 ["dup","Stage B duplicate-trial rate","%",0,"p","Uniform deduction from B3/B4/B5; Stage A assumed unique."],
+["minScale","Minimum scale per activity (Option 1)","% of planned capacity",0.4,"p","All four activities always run; World Kindness Day events carry Cricut's brand role even when they are not the cheapest channel. Team assumption."],
 ["michaels","Michaels stores in the US (ceiling)","stores",1237,"n","LocationsCloud store count, April 2026. Used only as a capacity ceiling."],
 ["A / Community and peer-led activation"],
 ["hostRate","Host recruitment rate","%",0.004,"p","Team planning assumption; validate before execution."],
@@ -418,7 +425,7 @@ function spendBand(x){return x<=.35?{l:"g",k:"ok",name:"Normal range",txt:"withi
   :x<=.45?{l:"a",k:"special",name:"Special-campaign level",txt:"above the usual 25–35%; defensible for a one-off flagship Q4 campaign only if the spend is incremental and tied to measurable new-user targets"}
   :x<=.55?{l:"r",k:"high",name:"Very high risk",txt:"about half of a quarter's US advertising on one campaign; hard to justify and risky if conversion falls short"}
   :{l:"r",k:"nf",name:"Not realistic",txt:"more than half of a quarter's US advertising; beyond what Cricut's recent ad-budget growth could fund"}}
-function spendShare(v){return v/S.I.usQ4Ad}
+function spendShare(v,r){return v/r.q4Ad}
 function econLevel(x){return x<1?"r":x<1.2?"a":"g"}
 function budgetLevel(over){return over>.10?"r":over>.05?"a":over<-.35?"a":"g"}
 function growthBand(g){return g<=.005?{l:"g",name:"Conservative",txt:"Close to what Cricut has delivered organically; low execution risk, but it may leave campaign capacity unused."}
@@ -440,10 +447,47 @@ let R,ERR=[],mixBuilt=null,sheetBuilt=null;
 
 function sharesFrac(){const s=S.shares.map(Number),last=100-s[0]-s[1]-s[2];return{all:[...s,last],ok:s.every(x=>x>=0)&&last>=-1e-9,last}}
 
+/* ---------- Option 1: cost-optimal allocation ---------- */
+// direct cost of one more buyer per activity (variable costs, per-event costs spread over a full event, recruitment media)
+function unitCosts(I){
+  const u=1-I.dup,cpm=I.cpm/1000;
+  const hosts=1/(I.sessPerHost*I.invPerSess*I.invToTrial*I.pA);
+  const part=1/(I.p3*u*I.partTrial),sd=part/(I.invPart*I.trafInv*I.footfall);
+  const att4=1/(I.p4*u*I.attTrial4),ws=att4/Math.min(I.regPerWs*I.regAtt4,I.capPerWs);
+  const att5=1/(I.p5*u*I.attTrial5),perEvent=I.venue+I.stage+I.tables+I.evLog+I.evMgmt+I.evStaff*I.evHrs*I.evRate;
+  return[hosts*(I.hostKit+I.hostShip+I.hostInc),
+    sd*I.demoHrs*I.retailRate+part*I.demoMat+sd/I.dDays*I.demoPosm,
+    ws*I.instrHrs*I.instrRate+att4*I.wsMat+ws/I.wPerStore*I.wsTools+ws*I.regPerWs/I.clickReg4/I.ctr4*cpm,
+    att5/I.capPerEvent*perEvent+att5*I.evMat+att5/I.regAtt5/I.clickReg5/I.ctr5*cpm];
+}
+// buyers each activity can deliver at the scale planned in Inputs (same volumes as the Excel model)
+function capsOf(I){const a=compute(I,"auto");return[a.buyersA,a.buyers3,a.buyers4,I.events*I.capPerEvent*I.attTrial5*(1-I.dup)*I.p5]}
+// shortcut: greedy by unit cost is exact for linear costs; fixed costs (recruitment, POSM, machine pool) are left out of the ranking
+function optimise(I){
+  const T=compute(I,"manual",[0,0,0,0]).trialLed,uc=unitCosts(I),caps=capsOf(I),order=[0,1,2,3].sort((a,b)=>uc[a]-uc[b]),alloc=[0,0,0,0];
+  // floors first so every activity runs; scaled down together if the target is smaller than the floors
+  const fl=caps.map(c=>c*Math.min(1,Math.max(0,I.minScale))),fs=fl.reduce((t,x)=>t+x,0),k=fs>T&&fs>0?T/fs:1;
+  fl.forEach((f,i)=>alloc[i]=f*k);
+  let left=T-alloc.reduce((t,x)=>t+x,0);for(const i of order){const add=Math.min(caps[i]-alloc[i],left);alloc[i]+=add;left-=add}
+  const r=compute(I,"manual",T>0?alloc.map(x=>x/T):[0,0,0,0]);r.opt={uc,caps,order,alloc,floors:fl.map(f=>f*k)};return r;
+}
+// highest growth the budget can fund with the cost-optimal mix, never above what capacity allows
+function affordable(I){
+  const capT=capsOf(I).reduce((t,x)=>t+x,0),gCap=((capT/(1-I.spill))*I.realize+I.bau)/I.users,cost=g=>optimise({...I,growth:g}).total;
+  if(cost(gCap)<=I.envelope)return{g:gCap,by:"capacity",gCap};
+  if(cost(0)>I.envelope)return{g:0,by:"fixed",gCap};
+  let lo=0,hi=gCap;for(let k=0;k<26;k++){const m=(lo+hi)/2;cost(m)<=I.envelope?lo=m:hi=m}
+  return{g:lo,by:"budget",gCap};
+}
+function runPlan(I,shares){return S.mode==="auto"?optimise(I):compute(I,"manual",shares)}
+
 /* ---------- detail sheets ---------- */
 function rowsFor(r,I){
   const M=r.mode==="manual",o=[];const sec=t=>o.push([t]);const add=(l,v,f,fx)=>o.push([l,v,f,fx]);
   return{funnel:()=>{
+    if(r.opt){sec("Option 1 · cost-optimal allocation (minimum for every activity, then cheapest first)");
+      r.opt.order.forEach((i,k)=>{add(`${k+1}. ${ACT_NAMES[i]} – cost per new buyer`,r.opt.uc[i],"$2","direct variable cost ÷ buyers (per-event costs spread over a full event; recruitment media included)");add(`   planned capacity`,r.opt.caps[i],"n","buyers deliverable at the Inputs scale");add(`   minimum (always runs)`,r.opt.floors[i],"n",`capacity × minimum scale ${F(I.minScale,"p")}`);add(`   allocated buyers`,r.opt.alloc[i],"n","minimum + MIN(capacity − minimum, buyers still unallocated after cheaper activities)")});
+      if(R&&R.aff&&r===R)add("Highest growth budget A can fund",R.aff.g,"p2",R.aff.by==="capacity"?"capacity-bound: A covers every buyer the planned capacity can deliver":R.aff.by==="fixed"?"A does not cover the fixed campaign costs":"largest B whose cost-optimal plan costs ≤ A (bisection)")}
     sec("Target & spillover");
     add("Target net incremental active users",r.target,"n","ROUND(US active users × growth B)");
     add("Required campaign buyers",r.reqBuyers,"n","MAX(0, (target − organic net change) ÷ realization)");
@@ -493,13 +537,13 @@ function statusOf(r,I,i){
 }
 /* one delivery verdict for overview and scenarios: a gap is High risk; a gap above 15% of required buyers, or scale beyond a physical ceiling or 3x plan, is a deal-breaker */
 function deliv(r,I){
-  if(r.mode==="auto"&&r.shortfall>0){const g=r.shortfall/r.reqBuyers,ev=Math.ceil(r.shortfall/(I.p5*I.attTrial5*(1-I.dup))/I.capPerEvent);
+  if(r.shortfall>0){const g=r.shortfall/r.reqBuyers,ev=Math.ceil(r.shortfall/(I.p5*I.attTrial5*(1-I.dup))/I.capPerEvent);
     return{l:"r",ko:g>.15,txt:`Planned capacity delivers ${F(r.buyers)} buyers, ${F(r.shortfall)} (${F(g,"p")}) short of ${F(r.reqBuyers)}. ${g>.15?"A gap above 15% of the target cannot be closed by in-quarter tuning; it needs new channels or a lower B.":`Closable at extra cost: scale community, demos and workshops up by about ${F(r.shortfall/(r.buyersA+r.buyers3+r.buyers4),"p")} (≈${F(r.stores3*(1+r.shortfall/(r.buyersA+r.buyers3+r.buyers4)))} demo and ${F(r.stores4*(1+r.shortfall/(r.buyersA+r.buyers3+r.buyers4)))} workshop stores, within Michaels' ${F(I.michaels)})${r.nEvents+ev<=3*I.events?`, or add about ${ev} special events (${r.nEvents+ev} vs ${I.events} planned)`:""}.`}`}}
   const st=[0,1,2,3].map(i=>statusOf(r,I,i));
   if(st.some(x=>x[2]))return{l:"r",ko:true,txt:`Not deliverable: ${st.filter(x=>x[2]).map(x=>x[1]).join("; ")}. That is beyond Michaels' US store count or more than 3× the planned scale.`};
   if(st.some(x=>x[0]==="r"))return{l:"r",ko:false,txt:`Needs well beyond the planned scale (over 1.5×): ${st.filter(x=>x[0]==="r").map(x=>x[1]).join("; ")}. Possible only with new partner commitments.`};
   if(st.some(x=>x[0]==="a"))return{l:"a",ko:false,txt:`Slightly beyond the Inputs plan: ${st.filter(x=>x[0]==="a").map(x=>x[1]).join("; ")}. Confirm partners can deliver it.`};
-  return{l:"g",ko:false,txt:r.mode==="auto"?`Planned capacity delivers the ${F(r.reqBuyers)} buyers; special events back-fill ${F(r.buyers5)}.`:"Every activity fits within the planned scale."};
+  return{l:"g",ko:false,txt:r.opt?`Planned capacity delivers the ${F(r.reqBuyers)} buyers at least cost.`:"Every activity fits within the planned scale."};
 }
 function assess(r,I){
   const c=[],add=(l,t,x,ko)=>c.push({l,t,x,ko:!!ko&&l==="r",kt:ko});
@@ -508,13 +552,13 @@ function assess(r,I){
   add(bl,"Budget A vs bottom-up cost",over>.10?`Warning: the plan costs ${F(r.total,"$M")}, ${F(over,"p")} more than A (${F(I.envelope,"$M")}). Beyond the 10% line, cut scale or raise A.`:over>.05?`Caution: the plan costs ${F(over,"p")} more than A (${F(r.total,"$M")} vs ${F(I.envelope,"$M")}), past the 5% rounding tolerance.`:over>0?`Within tolerance: the plan costs ${F(over,"p")} more than A (${F(r.total-I.envelope,"$M")}), inside the 5% rounding band.`:`A covers the plan with ${F(-r.remaining,"$M")} (${F(-over,"p")}) unallocated${over<-.2?"; that much slack suggests A is set higher than this funnel needs":""}.`);
   const gb=growthBand(I.growth);
   add(gb.l,`Growth B: ${gb.name}`,`+${F(I.growth,"p2")} QoQ is ${(I.growth/BEST).toFixed(1)}× Cricut's best quarter since 2023 and ${F(I.growth/YOY,"p")} of its whole trailing-year growth, but ${I.growth<=Q4_2022?"inside":"above"} the +2.84% Q3→Q4 2022 precedent. ${gb.txt}`,"growth target is beyond anything in Cricut's reported record");
-  const dv=deliv(r,I);add(dv.l,"Delivery capacity",dv.txt,dv.ko?(r.mode==="auto"?`planned capacity misses the target by more than 15%`:`the mix needs more stores, hosts or events than exist or than is plausible`):"");
+  const dv=deliv(r,I);add(dv.l,"Delivery capacity",dv.txt,dv.ko?(r.shortfall>0?`planned capacity misses the target by more than 15%`:`the mix needs more stores, hosts or events than exist or than is plausible`):"");
   add(econLevel(r.ratioBU),"Lifetime economics",`CLV ${F(r.clv,"$2")} vs bottom-up CAC ${F(r.cacBU,"$2")}: ${F(r.ratioBU,"x")}, so each dollar returns ${F(r.ratioBU,"d")} in discounted gross profit. Break-even needs ${F(r.breakEvenBuyers)} buyers (${F(r.breakEvenBuyers/r.buyers,"p")} of projected)${r.ratioBU<1.2&&r.ratioBU>=1?"; the margin is thin":""}.`,"lifetime value does not cover acquisition cost (CLV/CAC below 1.0×)");
   add(r.payback===0||r.payback<=2?"g":r.payback<=3?"a":"r","Payback",`Discounted payback in ${r.payback===0?"the first purchase":r.payback+" years"} at ${F(I.retention,"p")} annual retention (a scenario, not cohort data).`);
   add(r.gpLessCost>=0?"g":"a","Q4 profit impact",`Q4 incremental gross profit ${F(r.incGP,"$M")} vs cost ${F(r.total,"$M")}: ${F(r.gpLessCost,"$M")} in Q4; the return depends on retention after Q4.`);
-  const sA=spendShare(I.envelope),sC=spendShare(r.total),bA=spendBand(sA),bC=spendBand(sC),worst=[bA,bC].sort((x,y)=>"gar".indexOf(y.l)-"gar".indexOf(x.l))[0];
+  const sA=spendShare(I.envelope,r),sC=spendShare(r.total,r),bA=spendBand(sA),bC=spendBand(sC),worst=[bA,bC].sort((x,y)=>"gar".indexOf(y.l)-"gar".indexOf(x.l))[0];
   const need=r.total*1.075;
-  add(worst.l,`Budget realism: ${worst.name.toLowerCase()}`,`Benchmark: estimated US Q4 advertising of ${F(I.usQ4Ad,"$M")} (Inputs estimate; Cricut's global ad expense was $59.8M in 2025). Budget A (${F(I.envelope,"$M")}) is ${F(sA,"p")} of it, ${bA.name.toLowerCase()}: ${bA.txt}. The plan's bottom-up cost (${F(r.total,"$M")}) is ${F(sC,"p")}, ${bC.name.toLowerCase()}.${I.envelope>need?` A is ${F(I.envelope/r.total-1,"p")} more than the plan needs; a finance team would cut the request to about ${F(need,"$M")} (cost plus a 5–10% reserve).`:""} For scale, Cricut's whole 2025 increase in advertising was ${F(AD_INC,"$M")}, so A equals ${F(I.envelope/AD_INC,"p")} of a full year's increase in one quarter. If spent in full, A would equal ${F(I.envelope/Q4OPINC,"p")} of Q4 2025 operating income ($13.9M); the plan as costed cuts Q4 profit by ${F(-r.gpLessCost,"$M")} (${F(-r.gpLessCost/Q4OPINC,"p")}). Cash is not the constraint (${F(I.envelope/272.7e6,"p")} of $272.7M); return and budget discipline are.`,bA.k==="nf"?`budget request A is ${F(sA,"p")} of a quarter's US advertising and would not be approved`:bC.k==="nf"?`the plan costs ${F(sC,"p")} of a quarter's US advertising`:"");
+  add(worst.l,`Budget realism: ${worst.name.toLowerCase()}`,`Benchmark: estimated US Q4 advertising of ${F(r.q4Ad,"$M")} = US Q4 baseline ${F(I.usQ4Ad,"$M")} (Inputs estimate) + incremental allowance ${F(r.incAd,"$M")} (incremental revenue ${F(r.incRev,"$M")} × ${F(I.adIntensity,"p2")} ad intensity). For context, Cricut's global ad expense was $59.8M in 2025. Budget A (${F(I.envelope,"$M")}) is ${F(sA,"p")} of it, ${bA.name.toLowerCase()}: ${bA.txt}. The plan's bottom-up cost (${F(r.total,"$M")}) is ${F(sC,"p")}, ${bC.name.toLowerCase()}.${I.envelope>need?` A is ${F(I.envelope/r.total-1,"p")} more than the plan needs; a finance team would cut the request to about ${F(need,"$M")} (cost plus a 5–10% reserve).`:""} For scale, Cricut's whole 2025 increase in advertising was ${F(AD_INC,"$M")}, so A equals ${F(I.envelope/AD_INC,"p")} of a full year's increase in one quarter. If spent in full, A would equal ${F(I.envelope/Q4OPINC,"p")} of Q4 2025 operating income ($13.9M); the plan as costed cuts Q4 profit by ${F(-r.gpLessCost,"$M")} (${F(-r.gpLessCost/Q4OPINC,"p")}). Cash is not the constraint (${F(I.envelope/272.7e6,"p")} of $272.7M); return and budget discipline are.`,bA.k==="nf"?`budget request A is ${F(sA,"p")} of a quarter's US advertising and would not be approved`:bC.k==="nf"?`the plan costs ${F(sC,"p")} of a quarter's US advertising`:"");
   const stretch=[I.pA,I.p3,I.p4,I.p5].filter(p=>p>=.2).length;
   add(stretch>=2?"a":"g","Conversion assumptions",`Trial-to-purchase rates ${[I.pA,I.p3,I.p4,I.p5].map(p=>F(p,"p")).join(" / ")} (A/B3/B4/B5). The model notes call 25% a stretch; none is Cricut-measured, so pilot before scaling.`);
   if(I.spill>.15)add("a","Spillover",`${F(I.spill,"p")} of buyers credited to spillover, which is not independently forecast.`);
@@ -528,7 +572,7 @@ function assess(r,I){
 function syncInputs(){document.querySelectorAll("input[data-k]").forEach(el=>{if(el===document.activeElement)return;const k=el.dataset.k,v=S.I[k];el.value=SKIND[k]==="p"?+(v*100).toFixed(6):v})}
 function renderMix(){
   const A=S.mode==="auto";$("m_auto").setAttribute("aria-pressed",A);$("m_manual").setAttribute("aria-pressed",!A);
-  $("mixHint").textContent=A?"The model sets the mix: community, demos and workshops run at the capacity in Inputs; special events fill the remaining gap (Excel logic).":"Enter the share of trial-led buyers for the first three activities; the fourth fills to 100%.";
+  $("mixHint").textContent=A?(R&&R.opt?`Cost-optimal mix for budget A: every activity first gets at least ${F(S.I.minScale,"p")} of its planned capacity (all four stay in the plan), then the remaining buyers go to the lowest cost per new buyer (${R.opt.order.map(i=>ACT_NAMES[i].split(" · ")[1].replace("Michaels ","")+" "+F(R.opt.uc[i],"$")).join(" → ")}), each up to its planned capacity.`:"Cost-optimal mix: cheapest activity per new buyer first, each up to its planned capacity."):"Enter the share of trial-led buyers for the first three activities; the fourth fills to 100%.";
   const sf=sharesFrac();
   if(mixBuilt===S.mode){ACT_NAMES.forEach((n,i)=>{const el=$("sh"+i);if(A)el.textContent=R&&R.trialLed?F(R.actBuyers[i]/R.trialLed,"p"):"–";else if(i===3)el.textContent=sf.last.toFixed(1)+"%"});}
   else{mixBuilt=S.mode;$("mix").innerHTML=ACT_NAMES.map((n,i)=>{const lab=`<label for="sh${i}"><span class="sw" style="background:${COL[i]}"></span>${n}</label>`;
@@ -541,14 +585,33 @@ function renderSteps(){
   $("o_target").textContent=F(R.target);$("o_spill").textContent=F(R.spill);$("o_trial").textContent=F(R.trialLed);
   $("o_spillP").textContent=`spillover buyers (${F(S.I.spill,"p")})`;$("o_trialP").textContent=`trial-led buyers (${F(1-S.I.spill,"p")})`;
 }
+// one claim for Cricut's decision-makers; the numbers live in the blocks below
+function takeaway(r,I,lvl,ko,c){
+  const aff=r.aff||{g:NaN,by:"none",gCap:NaN},users=F(r.target),ratio=F(r.ratioBU,"x"),sp=spendBand(spendShare(r.total,r));
+  const fix=t=>t.startsWith("Budget realism")?`bring spend under 45% of estimated US Q4 advertising (about ${F(.45*r.q4Ad,"$M")}) and size A to the plan, about ${F(r.total*1.075,"$M")}`
+    :t.startsWith("Delivery")?(r.shortfall>0?`lower B${isFinite(aff.gCap)?` to about ${F(aff.gCap,"p2")}, the most planned capacity can deliver,`:""} or add stores and events for the ${F(r.shortfall)}-buyer gap`:`cut the activity that exceeds realistic scale and rebalance the mix`)
+    :t.startsWith("Lifetime")?"rework conversion rates or cost per activity until each buyer is worth more than they cost"
+    :t.startsWith("Growth")?"keep B below the +2.84% Q4 2022 record"
+    :t.startsWith("Budget A")?`raise A to about ${F(r.total*1.05,"$M")} or lower B${isFinite(aff.g)?` to about ${F(aff.g,"p2")}`:""}`
+    :t.startsWith("Payback")?"improve retention or cut cost per buyer to bring payback within three years"
+    :"fix the red test below";
+  if(ko.length){const k=c.find(x=>x.ko);return`Do not take this plan to Cricut as set: ${ko[0]}. To make it fundable, ${fix(k.t)}.`}
+  if(lvl==="High"){const red=c.find(x=>x.l==="r");return`Fundable only after one fix: ${fix(red.t)}.${r.ratioBU>=1?` The underlying economics hold: each dollar returns ${F(r.ratioBU,"d")} in lifetime gross profit.`:""}`}
+  const nearB=r.aff&&aff.by==="budget"&&Math.abs(aff.g-I.growth)<=.05*I.growth,nearC=!!r.aff&&Math.abs(aff.gCap-I.growth)<=.05*aff.gCap;
+  const lim=nearB&&nearC?`, close to the most that both A (${F(aff.g,"p2")}) and Cricut's planned Michaels and community capacity (${F(aff.gCap,"p2")}) can carry`:nearB?`, close to the ${F(aff.g,"p2")} that A can fund`:!r.aff?"":aff.by==="capacity"?(Math.abs(aff.gCap-I.growth)<=.05*aff.gCap?`, close to the ${F(aff.gCap,"p2")} ceiling that Cricut's planned Michaels and community capacity allows`:`; planned capacity would allow up to ${F(aff.gCap,"p2")}`):aff.by==="budget"&&aff.g>I.growth*1.02?`; A could stretch to ${F(aff.g,"p2")} growth`:"";
+  const s1=`${lvl==="Low"?"Low-risk growth play":"Worth funding"} as a ${sp.l==="g"?"standard":"one-off flagship"} Q4 campaign: ${F(I.envelope,"$M")} buys about ${users} new US users at a ${ratio} lifetime return${lim}.`;
+  const stretch=[I.pA,I.p3,I.p4,I.p5].some(p=>p>=.25);
+  const s2=r.gpLessCost<0?` Pitch it as a long-term investment, not a Q4 profit driver: Q4 profit falls by about ${F(-r.gpLessCost,"$M")}, payback comes ${r.payback===0?"immediately":"in year "+r.payback}, and the case rests on ${stretch?"25% trial-to-purchase rates holding in early pilots":"the funnel converting as planned"}.`:` It pays back within Q4.`;
+  return s1+s2;
+}
 function renderOverview(){
   const r=R,I=S.I,{c,lvl,ko}=assess(r,I);
   const rc={Low:"var(--g)",Moderate:"var(--a)",High:"var(--r)",Critical:"#6e0e1d"}[lvl];$("riskBox").style.background=rc;$("riskLvl").textContent=lvl==="Critical"?"Critical · not feasible":lvl;
   const over=r.total-I.envelope;
-  $("verdictTxt").textContent=`${ko.length?"Not feasible as set: "+ko.join("; ")+". ":lvl==="High"?"High risk: at least one test is red. ":""}${r.mode==="auto"?"Option 1 (auto)":"Option 2 (your mix)"}: ${F(r.buyers)} projected buyers for a target of ${F(r.reqBuyers)}${r.shortfall>0?` (short by ${F(r.shortfall)})`:""}. The plan costs ${F(r.total,"$M")}, ${over>0?F(over,"$M")+" over":F(-over,"$M")+" under"} budget A${Math.abs(over/I.envelope)<=.05?" (within the 5% tolerance)":""}. Growth B of ${F(I.growth,"p2")} is ${(I.growth/BEST).toFixed(1)}× Cricut's best recent quarter, and CLV/CAC is ${F(r.ratioBU,"x")} (break-even 1.0×). The cost equals ${F(spendShare(r.total),"p")} of estimated US Q4 advertising: ${spendBand(spendShare(r.total)).name.toLowerCase()}.`;
+  $("verdictTxt").textContent=takeaway(r,I,lvl,ko,c);
   const gb=growthBand(I.growth),ol=budgetLevel(over/I.envelope);
   const G=[["Growth",[["Target new active users",F(r.target),`${F(I.growth,"p2")} × ${F(I.users)} US users`],["Projected buyers",F(r.buyers),r.shortfall>0?`<span class="st r">short by ${F(r.shortfall)}</span>`:`<span class="st g">covers the ${F(r.reqBuyers)} required</span>`],["Growth band",gb.name,`<span class="st ${gb.l}">${(I.growth/BEST).toFixed(1)}× Cricut's best quarter since 2023</span>`]]],
-    ["Budget",[["Bottom-up cost",F(r.total,"$M"),`<span class="st ${spendBand(spendShare(r.total)).l}">${F(spendShare(r.total),"p")} of US Q4 ad baseline</span> · A ${F(I.envelope,"$M")} = ${F(spendShare(I.envelope),"p")}`],["Gap vs A",(over>0?"+":"")+F(over/I.envelope,"p"),`<span class="st ${ol}">${over>0?F(over,"$M")+" over":F(-over,"$M")+" under"}${Math.abs(over/I.envelope)<=.05&&over>0?", within 5% tolerance":""}</span>`],["CAC (bottom-up)",F(r.cacBU,"$2"),`envelope CAC ${F(r.cacEnv,"$2")}`]]],
+    ["Budget",[["Bottom-up cost",F(r.total,"$M"),`<span class="st ${spendBand(spendShare(r.total,r)).l}">${F(spendShare(r.total,r),"p")} of est. US Q4 advertising</span> · A ${F(I.envelope,"$M")} = ${F(spendShare(I.envelope,r),"p")}`],["Gap vs A",(over>0?"+":"")+F(over/I.envelope,"p"),`<span class="st ${ol}">${over>0?F(over,"$M")+" over":F(-over,"$M")+" under"}${Math.abs(over/I.envelope)<=.05&&over>0?", within 5% tolerance":""}</span>`],["CAC (bottom-up)",F(r.cacBU,"$2"),`envelope CAC ${F(r.cacEnv,"$2")}`]]],
     ["Lifetime value",[["Discounted CLV",F(r.clv,"$2"),`${Math.round(I.horizon)} years at ${F(I.retention,"p")} retention`],["CLV / CAC",F(r.ratioBU,"x"),`<span class="st ${econLevel(r.ratioBU)}">break-even 1.0× · payback ${r.payback===0?"immediate":r.payback+" yrs"}</span>`],["Lifetime net value",F(r.lifetimeLessCost,"$M"),`Q4 alone ${F(r.gpLessCost,"$M")}`]]]];
   $("kpis").innerHTML=G.map(g=>`<div class="kg"><h4>${g[0]}</h4>${g[1].map(k=>`<div class="kr"><span>${k[0]}</span><b>${k[1]}</b><em>${k[2]}</em></div>`).join("")}</div>`).join("");
   const parts=[["Spillover",r.spill,SPILL],...ACT_NAMES.map((n,i)=>[n,r.actBuyers[i],COL[i]])],tb=r.buyers||1;
@@ -564,19 +627,13 @@ function renderOverview(){
   const rows=[...HIST.map(h=>[h[0],h[2]/h[1]-1,"var(--mute)"]),["Your target B",I.growth,"var(--berry)"]],hm=Math.max(.03,...rows.map(x=>Math.abs(x[1])))*1.1,z=Math.min(...rows.map(x=>x[1]))<0?20:0,sc=(100-z)/hm;
   $("hist").innerHTML=rows.map(x=>{const w=Math.abs(x[1])*sc,l=x[1]>=0?z:z-w;return`<div class="hrow"><span>${x[0]}</span><div class="htrack"><div class="hzero" style="left:${z}%"></div><div class="hbar" style="left:${l}%;width:${Math.max(w,.6)}%;background:${x[2]}"></div></div><span class="num">${x[1]>=0?"+":""}${F(x[1],"p2")}</span></div>`}).join("");
 }
-function scenMix(){if(S.mode==="manual")return sharesFrac().all.map(x=>x/100);const t=R.trialLed||1;return R.actBuyers.map(b=>b/t)}
 function evalScen(r,I){
   const dv=deliv(r,I),over=(r.total-I.envelope)/I.envelope,gb=growthBand(I.growth);
-  const cap=dv.l,bud=budgetLevel(over)==="r"&&over>0?"r":over>.05?"a":"g",econ=econLevel(r.ratioBU),fitsA=over<=1e-9,sp=spendBand(spendShare(r.total));
-  const fails=[];if(dv.ko)fails.push(r.mode==="auto"&&r.shortfall>0?`misses the buyer target by ${F(r.shortfall/r.reqBuyers,"p")}`:"needs more stores, hosts or events than exist or than is plausible");if(bud==="r")fails.push(`costs ${F(over,"p")} more than A`);if(econ==="r")fails.push(`CLV/CAC ${F(r.ratioBU,"x")} is below break-even`);if(gb.l==="r")fails.push("is beyond Cricut's reported record");if(sp.k==="nf")fails.push(`would cost ${F(spendShare(r.total),"p")} of a quarter's US advertising`);
+  const cap=dv.l,bud=budgetLevel(over)==="r"&&over>0?"r":over>.05?"a":"g",econ=econLevel(r.ratioBU),fitsA=over<=1e-9,sp=spendBand(spendShare(r.total,r));
+  const fails=[];if(dv.ko)fails.push(r.shortfall>0?`misses the buyer target by ${F(r.shortfall/r.reqBuyers,"p")}`:"needs more stores, hosts or events than exist or than is plausible");if(bud==="r")fails.push(`costs ${F(over,"p")} more than A`);if(econ==="r")fails.push(`CLV/CAC ${F(r.ratioBU,"x")} is below break-even`);if(gb.l==="r")fails.push("is beyond Cricut's reported record");if(sp.k==="nf")fails.push(`would cost ${F(spendShare(r.total,r),"p")} of a quarter's US advertising`);
   return{r,I,dv,over,gb,cap,bud,econ,fitsA,sp,fails,ok:!fails.length};
 }
-// Option 1 scenarios: activities never exceed planned capacity; below it they scale down; special events run only as many as needed
-function scenRun(I2){
-  if(S.mode==="manual")return compute(I2,"manual",sharesFrac().all.map(x=>x/100));
-  const a=compute({...I2,_eventsAsNeeded:true},"auto"),cap=a.buyersA+a.buyers3+a.buyers4;
-  return cap>=a.trialLed&&cap>0?compute(I2,"manual",[a.buyersA/cap,a.buyers3/cap,a.buyers4/cap,0]):a;
-}
+function scenRun(I2){return runPlan(I2,sharesFrac().all.map(x=>x/100))}
 function runScenarios(){
   return [...new Set(S.scen.filter(v=>isFinite(v)&&v>0))].sort((a,b)=>a-b).map(b=>{const I2={...S.I,growth:b/100};return evalScen(scenRun(I2),I2)});
 }
@@ -589,16 +646,16 @@ function recommend(sc){
 function renderScenarios(){
   const sc=runScenarios(),{best}=recommend(sc),cur=S.I.growth,mx=Math.max(2,...sc.map(x=>x.r.ratioBU));
   const lab={g:"OK",a:"Stretch",r:"Breaks"};
-  $("scenT").innerHTML=sc.map(x=>{const r=x.r,I=x.I,isCur=Math.abs(I.growth-cur)<1e-9;return`<tr class="${x===best?"best ":""}${isCur?"cur":""}"><td class="num" style="text-align:left">${F(I.growth,"p1")}${isCur?" (yours)":""}</td><td><span class="st ${x.gb.l}">${x.gb.name}</span></td><td class="num">${F(r.target)}</td><td class="num">${F(r.total,"$M")}</td><td class="num st ${x.bud}">${x.over>0?"+":""}${F(x.over,"p")}</td><td class="num st ${x.sp.l}" title="${x.sp.name}">${F(spendShare(r.total),"p")}</td><td><div class="cbar"><i class="${r.ratioBU>=1.2?"t":""}" style="width:${Math.max(2,r.ratioBU/mx*100)}px"></i><span class="st ${x.econ}">${F(r.ratioBU,"x")}</span></div></td><td class="num">${r.payback===0?"0":r.payback} yrs</td><td class="st ${x.cap}">${x.dv.ko?"Breaks":{g:"OK",a:"Stretch",r:"Gap"}[x.cap]}</td><td class="st ${x===best?"g":x.ok&&x.cap!=="r"?"a":"r"}">${x===best?"Recommended":!x.ok?"Not advised":x.cap==="r"?"High risk":!x.fitsA?"Possible, over A":x.cap==="a"?"Possible, beyond plan":"Possible"}</td></tr>`}).join("");
+  $("scenT").innerHTML=sc.map(x=>{const r=x.r,I=x.I,isCur=Math.abs(I.growth-cur)<1e-9;return`<tr class="${x===best?"best ":""}${isCur?"cur":""}"><td class="num" style="text-align:left">${F(I.growth,"p1")}${isCur?" (yours)":""}</td><td><span class="st ${x.gb.l}">${x.gb.name}</span></td><td class="num">${F(r.target)}</td><td class="num">${F(r.total,"$M")}</td><td class="num st ${x.bud}">${x.over>0?"+":""}${F(x.over,"p")}</td><td class="num st ${x.sp.l}" title="${x.sp.name}">${F(spendShare(r.total,r),"p")}</td><td><div class="cbar"><i class="${r.ratioBU>=1.2?"t":""}" style="width:${Math.max(2,r.ratioBU/mx*100)}px"></i><span class="st ${x.econ}">${F(r.ratioBU,"x")}</span></div></td><td class="num">${r.payback===0?"0":r.payback} yrs</td><td class="st ${x.cap}">${x.dv.ko?"Breaks":{g:"OK",a:"Stretch",r:"Gap"}[x.cap]}</td><td class="st ${x===best?"g":x.ok&&x.cap!=="r"?"a":"r"}">${x===best?"Recommended":!x.ok?"Not advised":x.cap==="r"?"High risk":!x.fitsA?"Possible, over A":x.cap==="a"?"Possible, beyond plan":"Possible"}</td></tr>`}).join("");
   if(!best){$("reco").innerHTML=`<h4>No scenario passes every test</h4><p>${sc.map(x=>`${F(x.I.growth,"p1")} ${x.fails.join(" and ")}`).map(esc).join("; ")}. Lower B, raise A, or revisit conversion and capacity inputs.</p>`;return}
   const r=best.r,I=best.I,hi=sc.filter(x=>x.I.growth>I.growth),lo=sc.filter(x=>x.I.growth<I.growth);
-  const why=[`It adds ${F(r.target)} US active users for ${F(r.total,"$M")} (${best.over>0?F(best.over,"p")+" over":F(-best.over,"p")+" under"} A) with CLV/CAC of ${F(r.ratioBU,"x")} (break-even 1.0×) and payback in ${r.payback} years. That cost is ${F(spendShare(r.total),"p")} of estimated US Q4 advertising (${best.sp.name.toLowerCase()}).`,
+  const why=[`It adds ${F(r.target)} US active users for ${F(r.total,"$M")} (${best.over>0?F(best.over,"p")+" over":F(-best.over,"p")+" under"} A) with CLV/CAC of ${F(r.ratioBU,"x")} (break-even 1.0×) and payback in ${r.payback} years. That cost is ${F(spendShare(r.total,r),"p")} of estimated US Q4 advertising (${best.sp.name.toLowerCase()}).`,
     best.cap==="g"?`It fits the execution footprint planned in Inputs: ${statusOf(r,I,1)[1]}; ${statusOf(r,I,2)[1]}; ${statusOf(r,I,3)[1]}.`:`It needs more scale than planned in Inputs: ${[1,2,3].map(i=>statusOf(r,I,i)[1]).join("; ")}.`,
     `As growth it is "${best.gb.name.toLowerCase()}": ${(I.growth/BEST).toFixed(1)}× Cricut's best quarter since 2023, against a Q3→Q4 2022 record of +2.84%.`];
   if(hi.length){const n=hi[0],rs=[];
-    if("gar".indexOf(n.sp.l)>"gar".indexOf(best.sp.l))rs.push(`it would take ${F(spendShare(n.r.total),"p")} of estimated US Q4 advertising (${n.sp.name.toLowerCase()})`);
+    if("gar".indexOf(n.sp.l)>"gar".indexOf(best.sp.l))rs.push(`it would take ${F(spendShare(n.r.total,n.r),"p")} of estimated US Q4 advertising (${n.sp.name.toLowerCase()})`);
     if(!n.fitsA)rs.push(`it costs ${F(n.r.total,"$M")}, ${F(n.over,"p")} above A. That is inside the 5% alert tolerance, but with the contingency reserve at ${F(S.I.contingency,"p")}, a plan that spends past A has no buffer left for cost overruns`);
-    if(n.cap!=="g")rs.push(n.r.mode==="auto"&&n.r.shortfall>0?`its planned capacity falls ${F(n.r.shortfall)} buyers (${F(n.r.shortfall/n.r.reqBuyers,"p")}) short, so the team would need extra stores or events beyond the plan`:`it needs more scale than planned (${n.dv.txt.replace(/^[^:]*: /,"").replace(/\. .*$/,"")})`);
+    if(n.cap!=="g")rs.push(n.r.shortfall>0?`its planned capacity falls ${F(n.r.shortfall)} buyers (${F(n.r.shortfall/n.r.reqBuyers,"p")}) short, so the team would need extra stores or events beyond the plan`:`it needs more scale than planned (${n.dv.txt.replace(/^[^:]*: /,"").replace(/\. .*$/,"")})`);
     n.fails.forEach(f=>rs.push(f));
     why.push(rs.length?`${F(n.I.growth,"p1")} adds ${F(n.r.target-r.target)} more users and a CLV/CAC of ${F(n.r.ratioBU,"x")}, but ${rs.join("; ")}.`:`${F(n.I.growth,"p1")} also fits; it was not chosen only because ${F(I.growth,"p1")} is listed as the higher scenario.`)}
   if(lo.length){const l=lo[lo.length-1];why.push(`${F(l.I.growth,"p1")} is safer but earns a lower CLV/CAC (${F(l.r.ratioBU,"x")}) because fixed costs are spread over fewer buyers${l.over<-.05?`, and it leaves ${F(-l.over,"p")} of A unused`:""}.`)}
@@ -612,7 +669,7 @@ function renderGrowth(){
   <li>${F(I.growth/YOY,"p")} of the whole trailing-year growth (+${F(YOY,"p2")}, Q3 2025→Q3 2026) in one quarter.</li>
   <li>${I.growth<=Q4_2022?"Within":"Above"} the best Q3→Q4 season shown, +2.84% in 2022.</li>
   <li>It is net growth: buyers must also offset churn. Organic change is set to ${F(I.bau)} users and realization to ${F(I.realize,"p")}.</li>
-  <li>Funding: this B needs ${F(r.total,"$M")}, ${F(spendShare(r.total),"p")} of estimated US Q4 advertising (${spendBand(spendShare(r.total)).name.toLowerCase()}).</li>
+  <li>Funding: this B needs ${F(r.total,"$M")}, ${F(spendShare(r.total,r),"p")} of estimated US Q4 advertising (${spendBand(spendShare(r.total,r)).name.toLowerCase()}).</li>
   <li>Plan support: ${r.shortfall>0?`the funnel falls ${F(r.shortfall)} buyers short`:`the funnel delivers the ${F(r.reqBuyers)} buyers`} at CLV/CAC ${F(r.ratioBU,"x")}.</li></ul><p class="note">${gb.txt}</p>`;
 }
 function renderModel(){
@@ -632,7 +689,7 @@ function render(){
   ERR=validate(S.I);const sf=sharesFrac();
   if(!(S.I.envelope>0))ERR.push("Budget A must be above 0.");
   if(S.mode==="manual"&&!sf.ok)ERR.push("Activity shares exceed 100%.");
-  R=ERR.length?null:compute(S.I,S.mode,sf.all.map(x=>x/100));
+  R=ERR.length?null:runPlan(S.I,sf.all.map(x=>x/100));if(R&&S.mode==="auto")R.aff=affordable(S.I);
   renderMix();
   $("errs").innerHTML=ERR.map(esc).join("<br>");
   if(R){renderSteps();renderOverview();renderGrowth();renderScenIn();renderScenarios()}else["o_target","o_spill","o_trial"].forEach(id=>$(id).textContent="–");
